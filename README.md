@@ -2,7 +2,7 @@
 
 A damage calculator for the Pokémon ROM hack Ancestral X.
 
-**Use it here: https://pinks1234556.github.io/ancestral-x-calculator/**
+**Use it here: https://plnkss.github.io/ancestral-x-calculator/**
 
 ## Credits
 
