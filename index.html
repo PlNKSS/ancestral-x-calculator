@@ -133,7 +133,7 @@ header{display:flex;align-items:center;gap:6px 18px;padding:0 20px}header h1{mar
 @media(max-width:1080px){.vsl{display:contents}.vsl>.card:first-child{order:-1}.vsl>.card:last-child{order:1}.vsr{order:2}}
 @media(min-width:1081px) and (max-width:1240px){.vs .sg{grid-template-columns:minmax(0,1fr)}.vs .fl{padding-top:0}}
 /* the number of hits beside the result of a move that hits more than once */
-.mte{display:flex;align-items:center;gap:6px;min-width:0}.mtr .mte select{width:auto;padding:1px 4px;font-size:12.5px;flex:none}.mtc.mt-foe .mte{direction:rtl;justify-content:flex-start}.mtc.mt-foe .mte>*{direction:ltr}
+.mte{display:flex;align-items:center;gap:6px;min-width:0}.mtr.hard .mtb{background:#f2c230;color:#161616;border-color:#f2c230;font-weight:800}.mtr.hard .mtb:hover:not(:disabled){background:#ffd54a}.mtr.hard .mtb.on{background:#f2c230;border-color:#fff;box-shadow:0 0 0 2px #f2c230}.mtr.hard .mtp{color:#f2c230;font-size:18px;font-weight:800}.mtr .mte select{width:auto;padding:1px 4px;font-size:12.5px;flex:none}.mtc.mt-foe .mte{direction:rtl;justify-content:flex-start}.mtc.mt-foe .mte>*{direction:ltr}
 @media(max-width:900px){.mtc.mt-foe .mte{direction:ltr}}
 @media(max-width:560px){.mtr .mte{grid-column:1/-1;margin:1px 0 5px}.mtr .mte .tag{margin:0}}
 /* the middle column takes the color of the weather */
@@ -24975,8 +24975,9 @@ const teamRow=()=>{const NX=nextIn();return h('div',{cls:'tmt'},h('div',{cls:'te
 function movesTop(){const S={me:{x:me,o:foe,z:results(me,foe,field.me,field.foe)},foe:{x:foe,o:me,z:results(foe,me,field.foe,field.me)}};
  const strong=k=>S[k].z.reduce((b,z)=>z.H&&z.hi>0&&(!b||z.p>b.p||z.p==b.p&&z.hi>b.hi)?z:b,null);
  if(!pick||S[pick.k].x.name!=pick.n||S[pick.k].x.moves[pick.i]!=pick.m||pick.auto){const k=strong('me')?'me':'foe',z=strong(k);pick=z?{k,i:z.i,m:z.m,n:S[k].x.name,auto:true}:null}
- const col=k=>{const{x,z:Z}=S[k];return h('div',{cls:'mtc mt-'+k,'data-moves':k},h('div',{cls:'mth small mut'},h('b',{},k=='me'?'My '+x.name:'Their '+x.name),h('span',{},'Crit'),h('span',{})),[0,1,2,3].map(i=>{const n=x.moves[i],z=Z.find(z=>z.i==i),M=A.moves[n],on=pick&&pick.k==k&&pick.i==i;
-  return h('div',{cls:'mtr'},h('button',{cls:'mtb'+(on?' on':''),'aria-pressed':String(!!on),disabled:!M,title:M?'Show every damage roll':'',on:{click(e){pick={k,i,m:n,n:x.name};redraw(e)}}},n||'No move'),
+ const col=k=>{const{x,z:Z}=S[k],most=Math.max(0,...Z.filter(z=>z.H).map(z=>z.hi));return h('div',{cls:'mtc mt-'+k,'data-moves':k},h('div',{cls:'mth small mut'},h('b',{},k=='me'?'My '+x.name:'Their '+x.name),h('span',{},'Crit'),h('span',{})),[0,1,2,3].map(i=>{const n=x.moves[i],z=Z.find(z=>z.i==i),M=A.moves[n],on=pick&&pick.k==k&&pick.i==i;
+  const top=!!(z&&z.H&&most&&z.hi==most);
+  return h('div',{cls:'mtr'+(top?' hard':'')},h('button',{cls:'mtb'+(on?' on':''),'aria-pressed':String(!!on),disabled:!M,title:(top?'Does the most damage. ':'')+(M?'Show every damage roll':''),on:{click(e){pick={k,i,m:n,n:x.name};redraw(e)}}},n||'No move'),
    z&&z.H?h('input',{type:'checkbox',checked:x.crit[i],'aria-label':n+' critical hit',title:'Critical hit',on:{change(e){x.crit[i]=e.target.checked;redraw(e)}}}):h('span',{}),
    z&&z.H?h('b',{cls:'mtp'},pctOf(z)):h('span',{cls:'mtp mut'},M?'Status':n?'Unknown':''),z&&z.H?h('div',{cls:'mte'},hitMax(n)?h('select',{'data-hits':k+i,'aria-label':`${n}: how many times it hits`,title:hitMax(n)==5?'How many times it hits. It can hit 2 to 5 times; 3 is counted unless you pick another number.':'How many times it hits',on:{change(e){x.hits[i]=+e.target.value;pick={k,i,m:n,n:x.name};redraw(e)}}},Array.from({length:hitMax(n)},(_,j)=>opt(j+1,`${j+1} ${j?'hits':'hit'}`,j+1==z.n))):null,h('span',{cls:'tag '+(z.p>=.99999?'g':z.p>0?'w':'')},z.t)):h('span',{}))}))};
  let info=h('p',{cls:'mut'},'Click a move to see its damage rolls.');
