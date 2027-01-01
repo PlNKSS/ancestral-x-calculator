@@ -24311,11 +24311,11 @@ const fragMons=()=>{const seen={},L=[];for(const m of st.mons){const k=fragKey(m
 let fragT=0;function fragSay(...c){let b=$('#toast');if(!b){b=h('div',{id:'toast',role:'status'});document.body.append(b)}put(b,...c);b.hidden=false;clearTimeout(fragT);fragT=setTimeout(()=>b.hidden=true,5000)}
 let fragV=null,fragOpen=false;
 // one blue from dark to light, in the order of the gyms, so a bar reads left to right as the run went
-const FRAMP=['#0052a8','#1d66be','#337ad4','#518fe0','#71a4e8','#90b8ef','#afcdf5','#cfe1fb','#eff6ff'],kills=v=>`${v} ${v==1?'kill':'kills'}`;
+const FRAMP=['#a6b91a','#9a7b2f','#c22e28','#2f8f46','#f7d02c','#f4a6c6','#d6336c','#96d9d6','#6f4fb3'],FRINK=['#0b0b0b','#fff','#fff','#fff','#0b0b0b','#0b0b0b','#fff','#0b0b0b','#fff'],kills=v=>`${v} ${v==1?'kill':'kills'}`;
 function fragTip(e,t){let b=$('#ftip');if(!t){if(b)b.hidden=true;return}if(!b){b=h('div',{id:'ftip'});document.body.append(b)}b.textContent=t;b.hidden=false;b.style.left=Math.max(4,Math.min(innerWidth-b.offsetWidth-6,e.clientX-b.offsetWidth/2))+'px';b.style.top=e.clientY-36+'px'}
 // the bar of one Pokémon: one piece for each gym on the overall tab, one plain bar on a gym's own tab
 function fragBar(m,v,mx){const P=v=='all'?SPLITS.map((_,i)=>[i,fragAt(m.k,i)]).filter(x=>x[1]):[[v,fragAt(m.k,v)]].filter(x=>x[1]),t=P.reduce((a,x)=>a+x[1],0);
- return[P.map(([i,n],j)=>{const s=`${m.name}, ${splitName(i)}: ${kills(n)}`;return h('span',{cls:'fgs',style:`width:calc((100% - 34px)*${n/mx})`,'aria-label':s,on:{pointermove(e){fragTip(e,s)},pointerleave(){fragTip()}}},h('i',{cls:j==P.length-1?'e':'',style:v=='all'?`background:${FRAMP[i]};color:${i<3?'#fff':'#0b0b0b'}`:''},v=='all'&&n/mx>=.05?n:''))}),t?h('b',{cls:'fgv'},t):null]}
+ return[P.map(([i,n],j)=>{const s=`${m.name}, ${splitName(i)}: ${kills(n)}`;return h('span',{cls:'fgs',style:`width:calc((100% - 34px)*${n/mx})`,'aria-label':s,on:{pointermove(e){fragTip(e,s)},pointerleave(){fragTip()}}},h('i',{cls:j==P.length-1?'e':'',style:`background:${FRAMP[i]};color:${FRINK[i]}`},v=='all'&&n/mx>=.05?n:''))}),t?h('b',{cls:'fgv'},t):null]}
 function openFrags(){fragV=ui.frag=='all'?'all':splitOf(T());drawFrags()}
 function drawFrags(){fragTip();const B=$('#fragbody'),M=fragMons(),all=fragV=='all',val=m=>all?fragSum(m.k):fragAt(m.k,fragV),R=M.map(m=>[m,val(m)]).sort((a,b)=>b[1]-a[1]||!!a[0].dead-!!b[0].dead||a[0].name.localeCompare(b[0].name)).map(x=>x[0]);
  const total=i=>M.reduce((a,m)=>a+(i=='all'?fragSum(m.k):fragAt(m.k,i)),0),sum=()=>{for(const e of B.querySelectorAll('[data-tot]')){const i=e.dataset.tot;e.textContent=total(i=='all'?i:+i)}for(const e of B.querySelectorAll('[data-sum]'))e.textContent=fragSum(e.dataset.sum);const w=B.querySelector('#fgall');w?put(w,...whole()):bars()};
